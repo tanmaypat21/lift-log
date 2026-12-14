@@ -154,7 +154,7 @@
     </div>${latest?`<div class="v8-chart-headline"><strong>${number(latest.value)}</strong><span>${strengthMetric==='weight'?'lb':strengthMetric==='reps'?'reps':'lb × reps'} · ${dateLabel(latest.date)}</span></div>`:''}${lineChart()}`;
   }
   function chartSection(){
-    return `<section class="v8-chart-card"><div class="v8-block-title"><h2>Progress over time</h2></div>
+    return `<section class="v8-chart-card" id="v08TrendPanel"><div class="v8-block-title"><h2>Progress over time</h2></div>
       <div class="v8-tabs" role="group" aria-label="Chart view">
         <button type="button" data-v08-graph="activity" class="${graph==='activity'?'on':''}" aria-pressed="${graph==='activity'}">Workout days</button>
         <button type="button" data-v08-graph="strength" class="${graph==='strength'?'on':''}" aria-pressed="${graph==='strength'}">Strength trend</button>
@@ -196,7 +196,7 @@
     const all=allDays(),allMonths=[...new Set(all.map(d=>d.date==='undated'?'undated':d.date.slice(0,7)))];
     if(openMonth===null&&allMonths.length)openMonth=allMonths[0];
     const groups=months(),forced=!!historySearch.trim()||historyMonth!=='all';
-    return `<section class="v8-archive" aria-label="Complete workout archive">
+    return `<section class="v8-archive" id="v08Archive" aria-label="Complete workout archive">
       <div class="v8-block-title"><h2>Workout history</h2><span>${all.length} training dates</span></div>
       <div class="v8-history-filters"><label class="v8-search"><span aria-hidden="true">⌕</span><input id="v08HistorySearch" type="search" placeholder="Search all records…" value="${safe(historySearch)}" aria-label="Search workout history"/></label>
         <select id="v08HistoryMonth" aria-label="Filter by month"><option value="all">All months</option>${allMonths.map(key=>`<option value="${safe(key)}" ${historyMonth===key?'selected':''}>${monthLabel(key)}</option>`).join('')}</select></div>
@@ -255,8 +255,8 @@
     if('v08PickLift'in ds){chosenLift=ds.v08PickLift;render();return;}
     if('v08CloseLift'in ds){chosenLift=null;render();return;}
     if('v08MoreLifts'in ds){findExpanded=true;render();return;}
-    if('v08ShowTrend'in ds){graph='strength';chosenLift=ds.v08ShowTrend;render();return;}
-    if('v08FilterHistory'in ds){historySearch=ds.v08FilterHistory;render();return;}
+    if('v08ShowTrend'in ds){graph='strength';chosenLift=ds.v08ShowTrend;render();document.getElementById('v08TrendPanel')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    if('v08FilterHistory'in ds){historySearch=ds.v08FilterHistory;render();document.getElementById('v08Archive')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
     if('v08Graph'in ds){graph=ds.v08Graph;render();return;}
     if('v08ChartDay'in ds){chosenDay=ds.v08ChartDay;render();return;}
     if('v08Month'in ds){
