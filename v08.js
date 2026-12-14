@@ -288,6 +288,22 @@
     if(searchChanged(event,'v08Find',v=>{find=v;findExpanded=false;}))return;
     searchChanged(event,'v08HistorySearch',v=>{historySearch=v;});
   },true);
+  // After a successful save, open that exact month/day instead of making the
+  // user search for the workout they just entered. The editor itself is unchanged.
+  if(typeof modalRoot!=='undefined'){
+    modalRoot.addEventListener('submit',event=>{
+      if(event.target.id!=='logForm'&&event.target.id!=='v6EntryForm')return;
+      const form=event.target;
+      const date=form.querySelector('#logDate')?.value||form.querySelector('#v6EntryDate')?.value;
+      queueMicrotask(()=>{
+        if(!modalRoot.innerHTML&&isDate(date)){
+          openMonth=date.slice(0,7);openedMonths.add(openMonth);
+          openDay=date;historySearch='';historyMonth='all';
+          tab='history';render();
+        }
+      });
+    },true);
+  }
   tab='history';
   render();
 })();
