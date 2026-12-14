@@ -1,3 +1,33 @@
+# Lift Log v0.8 — Calm interface and instant previous-lift lookup (PREVIEW)
+
+**Not yet released:** v0.8 currently lives on a feature branch. The existing GitHub Pages app continues running v0.7 until the owner explicitly approves merging this change to `main`.
+
+## Design
+
+- Inspired by balanced, information-dense media-library interfaces: large readable text, fewer default numbers, generous spacing, monochrome controls and clear grouping.
+- **Progress** still opens first. The top of that tab now has a prominent **Find a lift** search: recent exercises, last recorded working load and date. Tap an exercise to see its last session, sets/reps and previous weight; jump directly to the relevant strength trend or matching archive records.
+- Progress chart offers **Workout days** (recorded activity by date, plus a short listing of what happened) and **Strength trend** (weight, reps or volume for one exercise). Only one view is shown at once.
+- Full workout history stays intact below the graph, grouped **month → day → individual entry**. Months and days collapse to reduce clutter; search and month filter work across all saved records, including undated entries. Notes are behind a disclosure.
+- Train is more like a streamlined list: large, legible exercise names and compact reference images. The existing full searchable catalog, log forms and custom exercise button remain.
+- After successfully saving or editing a workout, the corresponding month/day is expanded automatically so the entry is easy to find.
+- Home is simplified to quick actions, recently logged weights and one training fact.
+
+## Data protection and exact-backup compatibility checks
+
+The `liftlog.v1` local-storage key, exercise IDs, persisted data schema and the v0.6.2 recovery/backup modules are **unchanged**. This branch modifies only display code and versioned static assets. It does not contain or commit any personal workout data.
+
+**December 14, 2026 real backup test:** imported the user's saved JSON into the existing `app.js` import function (not a rewritten mock import). It restored **13 exercises and 20 workout entries**, matching the exact source entries and exercise objects. In a separate test with an additional newly dated workout, the merge preserved that newer workout (**21 unique entries** in total). Re-importing the same file did not create duplicates. The test backup remains archived privately in the user's Library; **do not commit it to a public repository**.
+
+**Progress rendering test:** evaluated v0.8 UI with that same backup: both November and December appear, the last bench press is 175 lb and the prior logged bench is 170 lb, older logs can be expanded and searched, the chart can switch to strength and the Edit buttons call the existing journal editor. The code does not save or mutate the state while rendering.
+
+### What still needs approval/testing
+
+- Changes remain in a draft pull request; **do not merge, deploy, or publish without explicit user approval**.
+- A real iPhone visual/touch check and backup import in the actual installed PWA environment are still required after approval or with a separately authorized preview.
+- Current saves remain on-device (localStorage + recovery snapshots). Keep exporting JSON backups to an independent location.
+
+---
+
 # Lift Log v0.7 — Monochrome Progress + Complete History
 
 This release is a **view-only redesign** of the existing workout log. No recorded lifts, cardio entries, IDs, or user settings are migrated, deleted or overwritten.
