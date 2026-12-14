@@ -6,7 +6,7 @@ body{background:#080808!important;color:#f5f5f5;font-size:16px!important;letter-
 .shell{max-width:910px}
 .topbar{padding-top:20px;padding-bottom:20px;margin-bottom:9px}
 .brand strong{font-size:23px!important}
-.bottomnav button{font-size:12px!important;min-height:52px}
+.bottomnav button{font-size:13px!important;min-height:54px}
 .page-top h1{font-size:clamp(29px,7vw,40px)}
 .page-top .sub,.v6-heading p{font-size:15px;line-height:1.45}
 .card,.panel,.v6-surface{border-radius:14px!important}
