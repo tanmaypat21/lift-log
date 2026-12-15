@@ -1,3 +1,33 @@
+# Lift Log v0.9 — Visual insight carousel (PREVIEW ONLY)
+
+**Release gate:** This version is in a feature branch and draft pull request. Do not merge to `main` or deploy to GitHub Pages until the user explicitly approves launching it.
+
+## New Home experience
+
+- Open the app on **Home**, featuring a large, colorful editorial card. Tips rotate every **8 seconds** (within the requested 5–10-second range) across **training, nutrition, recovery, and cardio**.
+- Includes 12 concise, educational micro-tips written in the app itself, with original offline vector artwork for four categories.
+- **Swipe or use next/previous arrows**, plus a dedicated pause/resume button.
+- Rotation is paused during direct interactions, hover, and keyboard focus; it stops while the app is in the background or the user is viewing another tab. System reduced-motion preferences disable automatic cycling.
+- The rest of Lift Log keeps v0.8's clean, larger-type monochrome design, with restrained accent colors only for the spotlight and a few selected progress elements.
+- Below the featured card, Home offers a **Log workout** shortcut, **Find last lift** shortcut, one seven-day activity metric, and a compact list of up to three recently logged weights. The full workout journal, previous weights and progress charts remain in the existing **Progress** tab.
+
+## Accuracy and safety
+
+The insights are general informational coaching tips, not medical advice or individualized training prescriptions. They are offline static content; they do not connect to a server, profile users or transmit workout data.
+
+**No workout storage changes.** The update adds `v09.js`, `v09.css` and original SVG artwork, plus versioned loading/cache references in the HTML and service worker. It does not alter `liftlog.v1`, the existing importer, exercise IDs, recovery snapshots, or logged entries.
+
+The user's archived December 14, 2026 backup (13 exercises, 20 entries) is stored privately in the ChatGPT Library. Never commit the backup into the public GitHub repository. All existing import/recovery behavior remains.
+
+## Verification before launch
+
+- UI script, worker script and stylesheet syntax validated.
+- Simulated Home boot with the archived backup, verified latest working weights, image references, auto rotation every 8 s, pause control, swipe handlers and non-mutating render.
+- All four insight SVG assets are locally bundled and included in the offline cache manifest.
+- Actual installed iPhone touch/visual testing remains to be completed after a user-approved release or authorized preview.
+
+---
+
 # Lift Log v0.8 — Calm interface and instant previous-lift lookup (PREVIEW)
 
 **Not yet released:** v0.8 currently lives on a feature branch. The existing GitHub Pages app continues running v0.7 until the owner explicitly approves merging this change to `main`.
