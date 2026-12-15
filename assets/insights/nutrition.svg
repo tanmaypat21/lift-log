@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" role="img" aria-label="Illustrated balanced grain bowl with chicken and vegetables in amber tones">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#2d160d"/><stop offset="1" stop-color="#68371b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ffb465" stop-opacity=".45"/><stop offset="1" stop-color="#ffb465" stop-opacity="0"/></radialGradient>
+<linearGradient id="bowl" x2=".1" y2="1"><stop stop-color="#373132"/><stop offset="1" stop-color="#171617"/></linearGradient></defs>
+<rect width="320" height="300" rx="23" fill="url(#bg)"/><circle cx="165" cy="140" r="188" fill="url(#halo)"/>
+<ellipse cx="166" cy="224" rx="131" ry="37" fill="#110a08" opacity=".5"/>
+<ellipse cx="165" cy="160" rx="128" ry="87" fill="url(#bowl)" stroke="#9d6751" stroke-width="8"/>
+<ellipse cx="165" cy="152" rx="114" ry="73" fill="#ecce8b"/>
+<g fill="#efe0ab" opacity=".9"><circle cx="105" cy="145" r="27"/><circle cx="131" cy="112" r="20"/><circle cx="89" cy="174" r="21"/><circle cx="169" cy="202" r="17"/></g>
+<g fill="#416d39" stroke="#80b965" stroke-width="3"><circle cx="206" cy="113" r="22"/><circle cx="231" cy="146" r="20"/><circle cx="208" cy="173" r="26"/><circle cx="181" cy="103" r="17"/></g>
+<g fill="#d7823b" stroke="#ffcf83" stroke-width="3" transform="rotate(-15 145 150)">
+<rect x="110" y="117" width="72" height="23" rx="11"/><rect x="106" y="139" width="79" height="22" rx="11"/><rect x="112" y="160" width="71" height="22" rx="11"/></g>
+<g fill="#db4331" stroke="#ff9a77" stroke-width="2"><circle cx="247" cy="177" r="14"/><circle cx="239" cy="106" r="10"/></g>
+<path d="M65 206Q164 269 267 199" fill="none" stroke="#d6aa7f" stroke-opacity=".28" stroke-width="5"/>
+</svg>
