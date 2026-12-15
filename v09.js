@@ -20,7 +20,7 @@
   const num=v=>fmt(Number(v)||0);
   const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
   const readableDate=v=>validDate(v)?new Date(v+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'Saved load';
-  let index=Math.floor(Date.now()/86400000)%tips.length,paused=false,manualPauseUntil=0,touchStart=null;
+  let index=Math.floor(Date.now()/86400000)%tips.length,paused=false,manualPauseUntil=0,touchStart=null,hovered=false;
   const reducedMotion=(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch{return false}})();
   const ROTATION_MS=8000;
   function recentLifts(max=3){
@@ -162,11 +162,15 @@
     if(e.target.closest('#v09Featured'))manualPauseUntil=Date.now()+15000;
   });
   app.addEventListener('pointerenter',e=>{
-    if(e.target.closest('#v09Featured'))manualPauseUntil=Date.now()+12000;
+    if(e.target.closest('#v09Featured')){hovered=true;manualPauseUntil=Date.now()+12000;}
+  },true);
+  app.addEventListener('pointerleave',e=>{
+    if(e.target.closest('#v09Featured'))hovered=false;
   },true);
   if(!reducedMotion){
     window.setInterval(()=>{
-      if(paused||Date.now()<manualPauseUntil||tab!=='home'||document.hidden)return;
+      if(paused||hovered||Date.now()<manualPauseUntil||tab!=='home'||document.hidden||
+        document.activeElement?.closest?.('#v09Featured'))return;
       shift(1,false);
     },ROTATION_MS);
   }
