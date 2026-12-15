@@ -162,10 +162,10 @@
     if(e.target.closest('#v09Featured'))manualPauseUntil=Date.now()+15000;
   });
   app.addEventListener('pointerenter',e=>{
-    if(e.target.closest('#v09Featured')){hovered=true;manualPauseUntil=Date.now()+12000;}
+    if(e.target.id==='v09Featured'){hovered=true;manualPauseUntil=Date.now()+12000;}
   },true);
   app.addEventListener('pointerleave',e=>{
-    if(e.target.closest('#v09Featured'))hovered=false;
+    if(e.target.id==='v09Featured')hovered=false;
   },true);
   if(!reducedMotion){
     window.setInterval(()=>{
