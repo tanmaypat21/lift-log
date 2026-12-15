@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" role="img" aria-label="Illustrated running shoe with electric blue motion trails">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1e28"/><stop offset="1" stop-color="#17485a"/></linearGradient>
+<linearGradient id="shoe"><stop stop-color="#b8ecff"/><stop offset="1" stop-color="#5aadc9"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#51d4ff" stop-opacity=".34"/><stop offset="1" stop-color="#51d4ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="320" height="300" rx="23" fill="url(#bg)"/><circle cx="234" cy="90" r="172" fill="url(#glow)"/>
+<path d="M18 236L300 190M14 257l294-46M32 276l268-42" stroke="#69d8f5" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+<path d="M70 108q43 43 78 26l28-35q10-8 24 4l23 42q25 26 59 39l16 35q-9 22-38 24l-182-8q-41-5-46-35l2-41q5-38 36-51Z"
+ fill="url(#shoe)" stroke="#d0f2fb" stroke-width="4"/>
+<path d="M34 191q52 38 124 24l124-23 16 27q-10 23-38 24l-182-8q-41-5-46-35Z" fill="#0f2838" stroke="#75d9f3" stroke-width="4"/>
+<path d="M92 150l37-19m-20 40l38-19m-18 40l34-18" stroke="#173e4c" stroke-width="7" stroke-linecap="round"/>
+<path d="M62 114q27-7 43 7" stroke="#eefbff" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="273" cy="55" r="5" fill="#9ceeff"/>
+</svg>
